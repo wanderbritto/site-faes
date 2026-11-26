@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0C120A">
+  <meta name="theme-color" content="#080B07">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="description" content="App da Federação de Airsoft do Espírito Santo (FAES): eventos, equipes e operadores.">
-  <title>FAES | Federação de Airsoft do ES</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="App da Federação de Airsoft do Espírito Santo (FAES): agenda, equipes e conta do operador.">
+  <title>FAES · Airsoft ES</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,106 +19,207 @@
   <div class="app">
 
     <!-- TOPO -->
-    <header class="topo">
-      <a href="app.html" class="topo-marca" aria-label="Início">
-        <img src="imagens/logo-faes.png" alt="" width="36" height="36">
-        <span>F.A.E.S</span>
-      </a>
-      <a href="login.html" id="topo-usuario" class="avatar" aria-label="Minha conta">?</a>
+    <header class="topbar">
+      <div class="topbar-marca">
+        <img src="imagens/logo-faes.png" alt="FAES" width="38" height="38">
+        <div class="topbar-texto">
+          <span class="saudacao" id="saudacao">Bem-vindo</span>
+          <span class="operador-nome" id="operador-nome">Visitante</span>
+        </div>
+      </div>
+      <button type="button" class="avatar" id="botao-avatar" aria-label="Abrir conta">?</button>
     </header>
 
-    <main class="conteudo" id="conteudo">
+    <main class="conteudo">
 
-      <!-- DESTAQUE -->
-      <section class="destaque">
-        <p class="selo">Federação oficial</p>
-        <h1>Airsoft organizado no Espírito Santo</h1>
-        <p class="destaque-texto">Equipes, eventos e operadores da FAES em um só lugar.</p>
-        <div class="destaque-acoes">
-          <a href="filiacao.html" class="btn btn-ouro">Filie-se</a>
-          <a href="eventos.html" class="btn btn-vidro">Ver eventos</a>
+      <!-- ================= INÍCIO ================= -->
+      <section class="view" data-view="inicio">
+
+        <div class="hero">
+          <img class="hero-marca" src="imagens/logo-faes.png" alt="" aria-hidden="true">
+          <p class="selo">Federação oficial · desde 2019</p>
+          <h1 class="hero-titulo">Airsoft organizado<br>no Espírito Santo</h1>
+          <p class="hero-texto">Agenda, equipes filiadas e contato direto com os operadores da FAES.</p>
+          <div class="hero-acoes">
+            <a href="filiacao.html" class="btn btn-ouro">Filie-se</a>
+            <button type="button" class="btn btn-vidro" data-ir="eventos">Ver agenda</button>
+          </div>
         </div>
+
+        <!-- Próximo evento -->
+        <div class="bloco" id="bloco-proximo" hidden>
+          <div class="bloco-topo">
+            <h2 class="bloco-titulo">Próximo evento</h2>
+            <button type="button" class="link-discreto" data-ir="eventos">Ver todos</button>
+          </div>
+          <div id="card-proximo"></div>
+        </div>
+
+        <!-- Ações rápidas -->
+        <div class="bloco">
+          <h2 class="bloco-titulo">Acesso rápido</h2>
+          <div class="grade-acoes">
+            <button type="button" class="acao" data-ir="eventos">
+              <span class="acao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              </span>
+              <span class="acao-titulo">Eventos</span>
+              <span class="acao-sub">Agenda aprovada</span>
+            </button>
+
+            <button type="button" class="acao" data-ir="equipes">
+              <span class="acao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.6 1.4 5.2 4"/></svg>
+              </span>
+              <span class="acao-titulo">Equipes</span>
+              <span class="acao-sub">Filiadas por cidade</span>
+            </button>
+
+            <a class="acao" href="operadores.html">
+              <span class="acao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
+              </span>
+              <span class="acao-titulo">Operadores</span>
+              <span class="acao-sub">Enviar mensagem</span>
+            </a>
+
+            <a class="acao" href="lancar-evento.html">
+              <span class="acao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <span class="acao-titulo">Lançar evento</span>
+              <span class="acao-sub">Enviar para a FAES</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contato -->
+        <div class="bloco">
+          <div class="cartao">
+            <p class="cartao-rotulo">Fale com a FAES</p>
+            <a class="cartao-linha" href="mailto:federacao.faes@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              federacao.faes@gmail.com
+            </a>
+            <a class="cartao-linha" href="https://instagram.com/federacao.faes" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+              @federacao.faes
+            </a>
+            <p class="cartao-linha cartao-linha--texto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Vila Velha – ES
+            </p>
+          </div>
+        </div>
+
       </section>
 
-      <!-- ATALHOS -->
-      <section class="bloco">
-        <h2 class="titulo-bloco">Explorar</h2>
-        <div class="acoes">
-          <a href="equipes.html" class="acao">
-            <span class="acao-icone" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.6 1.4 5.2 4"/></svg>
-            </span>
-            <span class="acao-titulo">Equipes</span>
-            <span class="acao-sub">Filiadas por cidade</span>
-          </a>
-          <a href="operadores.html" class="acao">
-            <span class="acao-icone" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
-            </span>
-            <span class="acao-titulo">Operadores</span>
-            <span class="acao-sub">Encontre e envie mensagem</span>
-          </a>
-          <a href="eventos.html" class="acao">
-            <span class="acao-icone" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            </span>
-            <span class="acao-titulo">Eventos</span>
-            <span class="acao-sub">Agenda da federação</span>
-          </a>
-          <a href="sobre.html" class="acao">
-            <span class="acao-icone" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            </span>
-            <span class="acao-titulo">Sobre</span>
-            <span class="acao-sub">Quem somos</span>
-          </a>
+      <!-- ================= EVENTOS ================= -->
+      <section class="view" data-view="eventos" hidden>
+        <div class="view-topo">
+          <p class="selo">Agenda</p>
+          <h2 class="view-titulo">Eventos aprovados</h2>
+          <p class="view-texto">Todos os eventos confirmados pela diretoria da FAES.</p>
         </div>
+
+        <div class="chips" id="chips-modalidade" role="group" aria-label="Filtrar por modalidade">
+          <button type="button" class="chip ativo" data-modalidade="">Todas</button>
+          <button type="button" class="chip" data-modalidade="milsim">MilSim</button>
+          <button type="button" class="chip" data-modalidade="speedsoft">Speedsoft</button>
+          <button type="button" class="chip" data-modalidade="cqb">CQB</button>
+          <button type="button" class="chip" data-modalidade="4fun">4Fun</button>
+        </div>
+
+        <div class="lista" id="lista-eventos"></div>
       </section>
 
-      <!-- PRÓXIMOS EVENTOS -->
-      <section class="bloco">
-        <div class="cabeca-bloco">
-          <h2 class="titulo-bloco">Próximos eventos</h2>
-          <a href="eventos.html" class="link-discreto">Ver todos</a>
+      <!-- ================= EQUIPES ================= -->
+      <section class="view" data-view="equipes" hidden>
+        <div class="view-topo">
+          <p class="selo">Filiadas</p>
+          <h2 class="view-titulo">Equipes do ES</h2>
+          <p class="view-texto">Times filiados à federação, por cidade.</p>
         </div>
-        <div id="lista-eventos" class="trilho" aria-live="polite">
-          <p class="vazio">Carregando eventos...</p>
+
+        <div class="campo-busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="busca-equipe" placeholder="Buscar equipe ou cidade" autocomplete="off">
         </div>
+
+        <div class="lista" id="lista-equipes"></div>
       </section>
 
-      <!-- CONTATO -->
-      <section class="bloco">
-        <div class="cartao-contato">
-          <p class="contato-titulo">Fale com a FAES</p>
-          <p class="contato-texto">federacao.faes@gmail.com</p>
-          <p class="contato-texto">@federacao.faes · Vila Velha – ES</p>
+      <!-- ================= CONTA ================= -->
+      <section class="view" data-view="conta" hidden>
+        <div class="view-topo">
+          <p class="selo">Conta</p>
+          <h2 class="view-titulo" id="conta-titulo">Minha conta</h2>
+        </div>
+
+        <div id="conta-visitante" hidden>
+          <div class="cartao cartao--centro">
+            <p class="cartao-rotulo">Você não está logado</p>
+            <p class="cartao-texto">Entre para ver operadores, enviar mensagens e lançar eventos.</p>
+            <a href="login.html" class="btn btn-ouro btn-largo">Entrar ou cadastrar</a>
+          </div>
+        </div>
+
+        <div id="conta-logado" hidden>
+          <div class="cartao perfil-card">
+            <div class="perfil-cabeca">
+              <span class="perfil-avatar" id="perfil-avatar">?</span>
+              <div>
+                <p class="perfil-nome" id="perfil-nome">—</p>
+                <p class="perfil-email" id="perfil-email">—</p>
+              </div>
+            </div>
+            <p class="perfil-tipo" id="perfil-tipo">—</p>
+            <p class="perfil-extra" id="perfil-extra"></p>
+          </div>
+
+          <div class="lista-links">
+            <a class="linha-link" href="perfil.html">
+              <span>Meu perfil</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+            <a class="linha-link" href="mensagens.html">
+              <span>Mensagens</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+            <a class="linha-link" href="lancar-evento.html">
+              <span>Lançar evento</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+            <a class="linha-link" id="link-admin" href="admin.html" hidden>
+              <span>Painel administrativo</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <button type="button" class="btn btn-sair" id="botao-sair">Sair da conta</button>
         </div>
       </section>
 
     </main>
 
-    <!-- NAVEGAÇÃO INFERIOR -->
-    <nav class="barra-inferior" aria-label="Navegação principal">
-      <a href="app.html" class="aba-app" aria-current="page">
+    <!-- BARRA INFERIOR -->
+    <nav class="tabbar" aria-label="Navegação principal">
+      <button type="button" class="tab ativo" data-ir="inicio" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
         <span>Início</span>
-      </a>
-      <a href="eventos.html" class="aba-app">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      </button>
+      <button type="button" class="tab" data-ir="eventos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <span>Eventos</span>
-      </a>
-      <a href="equipes.html" class="aba-app">
+      </button>
+      <button type="button" class="tab" data-ir="equipes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.6 1.4 5.2 4"/></svg>
         <span>Equipes</span>
-      </a>
-      <a href="login.html" id="tab-mensagens" class="aba-app">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Mensagens</span>
-      </a>
-      <a href="login.html" id="tab-perfil" class="aba-app">
+      </button>
+      <button type="button" class="tab" data-ir="conta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
-        <span>Perfil</span>
-      </a>
+        <span>Conta</span>
+      </button>
     </nav>
 
   </div>
