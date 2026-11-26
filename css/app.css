@@ -703,3 +703,45 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
     transition: none !important;
   }
 }
+/* ============================================================
+   BANNER DA PÁGINA INICIAL (imagem + botão)
+   ============================================================ */
+
+.hero-banner {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid rgba(241, 218, 114, 0.18);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5);
+}
+
+.hero-banner > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Faixa escura no pé do banner, para o botão ficar legível */
+.hero-banner .hero-acoes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  padding: 16px 14px 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 7, 0) 0%,
+    rgba(8, 11, 7, 0.68) 45%,
+    rgba(8, 11, 7, 0.93) 100%
+  );
+}
+
+.hero-banner .btn-ouro {
+  width: 100%;
+}
