@@ -1599,3 +1599,252 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
     grid-auto-flow: row;
   }
 }
+/* ============================================================
+   PAINEL ADMINISTRATIVO
+   ============================================================ */
+
+.admin-hero {
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #1C2517 0%, #12180F 100%);
+  border: 1px solid rgba(244, 224, 113, 0.18);
+}
+
+.admin-titulo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 4px 0 6px;
+}
+
+.admin-texto {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- Resumo ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 14px 10px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ouro);
+}
+
+.stat-rotulo {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* ---------- Seletor de seção ---------- */
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.seg-btn {
+  min-height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seg-btn.ativo {
+  background: var(--ouro);
+  color: #14140C;
+}
+
+/* ---------- Abas de status ---------- */
+
+.abas-status {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.abas-status::-webkit-scrollbar {
+  display: none;
+}
+
+.aba-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.aba-status.ativa {
+  border-color: var(--ouro);
+  background: rgba(244, 224, 113, 0.12);
+  color: var(--ouro);
+}
+
+.aba-qtd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.aba-status.ativa .aba-qtd {
+  background: rgba(244, 224, 113, 0.25);
+  color: var(--ouro);
+}
+
+/* ---------- Lista ---------- */
+
+.lista-admin {
+  display: grid;
+  gap: 12px;
+}
+
+.adm-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.adm-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.adm-titulo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.adm-selo {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.adm-selo--pendente { color: #E0B400; }
+.adm-selo--aprovado { color: #7ED957; }
+.adm-selo--recusado { color: #FF7B7B; }
+
+.adm-linha {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.adm-linha strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.adm-descricao {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid rgba(244, 224, 113, 0.45);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.adm-acoes {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.adm-acoes .btn {
+  min-height: 46px;
+  font-size: 0.86rem;
+}
+
+@media (min-width: 420px) {
+  .adm-acoes {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}
+
+/* ---------- Aviso de vazio dentro do painel ---------- */
+
+.lista-admin .vazio-card {
+  text-align: center;
+}

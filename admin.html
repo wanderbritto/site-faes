@@ -2,107 +2,94 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080B07">
   <meta name="robots" content="noindex, nofollow">
-  <title>Administração de eventos | FAES</title>
+  <title>Administração | FAES</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
 
-  <!-- CABEÇALHO FIXO -->
-  <header class="cabecalho">
-    <div class="container cabecalho-interno">
-      <a href="index.html" class="marca" aria-label="Início da FAES">
-  <img class="logo-img" src="imagens/logo-faes.png" alt="Logo da Federação de Airsoft do Espírito Santo (FAES)" width="42" height="42">
-  <span class="marca-texto">F.A.E.S</span>
-</a>
+    <header class="topbar">
+      <a href="app.html" class="topbar-voltar" aria-label="Voltar ao app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+        App
+      </a>
+      <span class="etiqueta-classe">Admin</span>
+    </header>
 
-      <nav class="menu" id="menu-principal" aria-label="Menu principal"></nav>
-    </div>
-  </header>
+    <main class="conteudo">
 
-  <main id="conteudo">
+      <!-- ACESSO RESTRITO -->
+      <section id="aviso-acesso" class="cartao cartao--centro oculto">
+        <p class="cartao-rotulo">Área restrita</p>
+        <p class="cartao-texto">Esta página é exclusiva da diretoria da FAES.</p>
+        <a href="login.html" class="btn btn-ouro btn-largo">Entrar</a>
+      </section>
 
-    <section class="titulo-pagina">
-      <div class="container">
-        <p class="rotulo">Administração</p>
-        <h1>Eventos pendentes</h1>
-        <p class="texto-pagina" id="subtitulo-admin">Carregando...</p>
-      </div>
-    </section>
+      <!-- PAINEL -->
+      <div id="area-admin" class="oculto">
 
-    <section class="secao">
-      <div class="container">
+        <div class="admin-hero">
+          <p class="selo">Administração</p>
+          <h1 class="admin-titulo">Central de análise</h1>
+          <p class="admin-texto">Aprove ou recuse eventos e pedidos de filiação enviados pelos operadores.</p>
+        </div>
 
-        <!-- AVISO: não autorizado -->
-        <div id="aviso-acesso" class="card perfil-card oculto">
-          <p>Esta área é restrita à administração da FAES.</p>
-          <div class="acoes-evento">
-            <a href="login.html" class="botao botao-principal">Entrar / Cadastrar</a>
+        <!-- RESUMO -->
+        <div class="stats" id="stats">
+          <div class="stat">
+            <span class="stat-num" id="stat-pendentes">—</span>
+            <span class="stat-rotulo">Pendentes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-aprovados">—</span>
+            <span class="stat-rotulo">Aprovados</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-recusados">—</span>
+            <span class="stat-rotulo">Recusados</span>
           </div>
         </div>
 
-        <!-- LISTA DE PENDENTES -->
-        <div id="area-admin" class="oculto">
-          <div class="abas" role="tablist">
-            <button type="button" class="botao botao-secundario aba ativa" data-filtro="pendente" role="tab" aria-selected="true">Pendentes</button>
-            <button type="button" class="botao botao-secundario aba" data-filtro="aprovado" role="tab" aria-selected="false">Aprovados</button>
-            <button type="button" class="botao botao-secundario aba" data-filtro="recusado" role="tab" aria-selected="false">Recusados</button>
-          </div>
-
-          <div id="lista-admin" class="lista-admin" aria-live="polite"></div>
+        <!-- SELETOR DE SEÇÃO -->
+        <div class="seg" role="tablist" aria-label="Seção de análise">
+          <button type="button" class="seg-btn ativo" data-secao="eventos" role="tab" aria-selected="true">Eventos</button>
+          <button type="button" class="seg-btn" data-secao="filiacoes" role="tab" aria-selected="false">Filiações</button>
         </div>
 
-        <div id="mensagem" class="mensagem oculto" role="status" aria-live="polite"></div>
+        <!-- ABAS DE STATUS -->
+        <div class="abas-status" id="abas-status" role="tablist" aria-label="Filtrar por status">
+          <button type="button" class="aba-status ativa" data-status="pendente" role="tab" aria-selected="true">
+            Pendentes <span class="aba-qtd" id="qtd-pendente">0</span>
+          </button>
+          <button type="button" class="aba-status" data-status="aprovado" role="tab" aria-selected="false">
+            Aprovados <span class="aba-qtd" id="qtd-aprovado">0</span>
+          </button>
+          <button type="button" class="aba-status" data-status="recusado" role="tab" aria-selected="false">
+            Recusados <span class="aba-qtd" id="qtd-recusado">0</span>
+          </button>
+        </div>
+
+        <!-- LISTA -->
+        <div id="lista-admin" class="lista-admin" aria-live="polite">
+          <div class="esqueleto"></div>
+        </div>
+
+        <p id="mensagem" class="mensagem-app oculto" role="status" aria-live="polite"></p>
 
       </div>
-    </section>
 
-  </main>
+    </main>
 
-  <!-- RODAPÉ -->
-  <footer class="rodape">
-    <div class="container rodape-grid">
-      <div>
-        <p class="rodape-titulo">Federação de Airsoft do Espírito Santo</p>
-        <p>Sigla: FAES</p>
-        <p>CNPJ: 34.280.373/0001-85</p>
-      </div>
-      <div>
-        <p class="rodape-titulo">Menu</p>
-        <p><a href="index.html">Início</a></p>
-        <p><a href="equipes.html">Equipes</a></p>
-        <p><a href="eventos.html">Eventos</a></p>
-        <p><a href="filiacao.html">Filiação</a></p>
-        <p><a href="noticias.html">Notícias</a></p>
-      </div>
-      <div>
-        <p class="rodape-titulo">Contato</p>
-        <p>
-          E-mail:
-          <a href="mailto:federacao.faes@gmail.com">federacao.faes@gmail.com</a>
-        </p>
-        <p>
-          Instagram:
-          <a href="https://instagram.com/federacao.faes" target="_blank" rel="noopener">@federacao.faes</a>
-        </p>
-        <p>Sede: Vila Velha – ES</p>
-        <!-- PREENCHER: endereço completo -->
-        <p>Endereço completo: PREENCHER</p>
-      </div>
-    </div>
-    <p class="rodape-direitos">© 2026 FAES. Todos os direitos reservados.</p>
-  </footer>
+  </div>
 
   <script type="module" src="js/admin.js"></script>
-  <script type="module" src="js/auth-menu.js"></script>
-<script type="module" src="js/menu.js"></script>
 </body>
 </html>
