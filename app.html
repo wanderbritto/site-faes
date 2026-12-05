@@ -18,7 +18,7 @@
 
   <div class="app">
 
-    <!-- TOPO -->
+    <!-- ================= TOPO ================= -->
     <header class="topbar">
       <div class="topbar-marca">
         <img src="imagens/logo-faes.png" alt="FAES" width="38" height="38">
@@ -35,7 +35,8 @@
       <!-- ================= INÍCIO ================= -->
       <section class="view" data-view="inicio">
 
-               <div class="hero-banner">
+        <!-- Banner -->
+        <div class="hero-banner">
           <img src="imagens/banner-faes.png" alt="Federação de Airsoft do Espírito Santo — FAES, desde 2019">
           <div class="hero-acoes">
             <a href="filiacao.html" class="btn btn-ouro">Filie-se</a>
@@ -51,10 +52,11 @@
           <div id="card-proximo"></div>
         </div>
 
-        <!-- Ações rápidas -->
+        <!-- Acesso rápido -->
         <div class="bloco">
           <h2 class="bloco-titulo">Acesso rápido</h2>
           <div class="grade-acoes">
+
             <button type="button" class="acao" data-ir="eventos">
               <span class="acao-icone" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -86,6 +88,7 @@
               <span class="acao-titulo">Lançar evento</span>
               <span class="acao-sub">Enviar para a FAES</span>
             </a>
+
           </div>
         </div>
 
@@ -112,6 +115,7 @@
 
       <!-- ================= EVENTOS ================= -->
       <section class="view" data-view="eventos" hidden>
+
         <div class="view-topo">
           <p class="selo">Agenda</p>
           <h2 class="view-titulo">Eventos aprovados</h2>
@@ -127,10 +131,14 @@
         </div>
 
         <div class="lista" id="lista-eventos"></div>
+
+        <a href="lancar-evento.html" class="btn btn-vidro btn-largo">Lançar meu evento</a>
+
       </section>
 
       <!-- ================= EQUIPES ================= -->
       <section class="view" data-view="equipes" hidden>
+
         <div class="view-topo">
           <p class="selo">Filiadas</p>
           <h2 class="view-titulo">Equipes do ES</h2>
@@ -143,15 +151,18 @@
         </div>
 
         <div class="lista" id="lista-equipes"></div>
+
       </section>
 
       <!-- ================= CONTA ================= -->
       <section class="view" data-view="conta" hidden>
+
         <div class="view-topo">
           <p class="selo">Conta</p>
           <h2 class="view-titulo" id="conta-titulo">Minha conta</h2>
         </div>
 
+        <!-- Visitante -->
         <div id="conta-visitante" hidden>
           <div class="cartao cartao--centro">
             <p class="cartao-rotulo">Você não está logado</p>
@@ -160,7 +171,9 @@
           </div>
         </div>
 
+        <!-- Logado -->
         <div id="conta-logado" hidden>
+
           <div class="cartao perfil-card">
             <div class="perfil-cabeca">
               <span class="perfil-avatar" id="perfil-avatar">?</span>
@@ -174,8 +187,8 @@
           </div>
 
           <div class="lista-links">
-            <a class="linha-link" href="perfil.html">
-              <span>Meu perfil</span>
+            <a class="linha-link" href="conta.html">
+              <span>Meu perfil e equipamento</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
             </a>
             <a class="linha-link" href="mensagens.html">
@@ -193,29 +206,36 @@
           </div>
 
           <button type="button" class="btn btn-sair" id="botao-sair">Sair da conta</button>
+
         </div>
+
       </section>
 
     </main>
 
-    <!-- BARRA INFERIOR -->
+    <!-- ================= BARRA INFERIOR ================= -->
     <nav class="tabbar" aria-label="Navegação principal">
+
       <button type="button" class="tab ativo" data-ir="inicio" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
         <span>Início</span>
       </button>
+
       <button type="button" class="tab" data-ir="eventos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <span>Eventos</span>
       </button>
+
       <button type="button" class="tab" data-ir="equipes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.6 1.4 5.2 4"/></svg>
         <span>Equipes</span>
       </button>
+
       <button type="button" class="tab" data-ir="conta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
         <span>Conta</span>
       </button>
+
     </nav>
 
   </div>
