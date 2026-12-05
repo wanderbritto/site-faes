@@ -1,22 +1,47 @@
-// FAES - Minha conta (dados do operador e equipamento)
-// A área de nota fiscal está pronta, mas o envio será ativado depois.
+// FAES - Painel da conta: perfil, dados e lista de equipamentos
 
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
+  collection,
   doc,
   getDoc,
+  getDocs,
   setDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const EMAIL_ADMIN = "wander.paula.britto@gmail.com";
 const IDADE_MINIMA = 10;
 const IDADE_MAXIMA = 99;
-const LIMITE_EQUIPAMENTOS = 1000;
 
-const $ = (id) => document.getElementById(id);
+const ROTULOS_TIPO = {
+  operador: "Operador de equipe",
+  "dono-campo": "Dono de campo",
+  organizador: "Organizador de eventos"
+};
 
-/* ---------- Mensagens ---------- */
+const CLASSES = {
+  sniper: "Sniper",
+  assalto: "Assalto",
+  dmr: "DMR",
+  gbbr: "GBBR",
+  gbb: "GBB",
+  suporte: "Suporte",
+  speed: "Speed"
+};
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Utilidades ---------- */
+
+function primeiroNome(nome) {
+  return String(nome || "").trim().split(/\s+/)[0] || "Operador";
+}
+
+function inicialDe(nome) {
+  return (String(nome || "").trim().charAt(0) || "?").toUpperCase();
+}
 
 function mostrarMensagem(idCaixa, texto, tipo) {
   const caixa = $(idCaixa);
@@ -30,44 +55,75 @@ function limparMensagem(idCaixa) {
   caixa.className = "mensagem-app oculto";
 }
 
-/* ---------- Carregar dados ---------- */
+/* ---------- Dados do perfil ---------- */
 
-async function carregarPerfil(usuario) {
-  const perfilSnap = await getDoc(doc(db, "perfis", usuario.uid));
-  const perfil = perfilSnap.exists() ? perfilSnap.data() : {};
-
+async function carregarDados(usuario) {
+  let perfil = {};
   let conta = {};
+
   try {
-    const contaSnap = await getDoc(doc(db, "usuarios", usuario.uid));
-    if (contaSnap.exists()) conta = contaSnap.data();
+    const snapPerfil = await getDoc(doc(db, "perfis", usuario.uid));
+    if (snapPerfil.exists()) perfil = snapPerfil.data();
   } catch (erro) {
     console.error(erro);
   }
 
-  const equipamento = perfil.equipamento || {};
+  try {
+    const snapConta = await getDoc(doc(db, "usuarios", usuario.uid));
+    if (snapConta.exists()) conta = snapConta.data();
+  } catch (erro) {
+    console.error(erro);
+  }
 
-  $("campo-nome").value = perfil.nome || conta.nome || usuario.displayName || "";
-  $("campo-equipe").value = perfil.equipe || conta.equipe || "";
+  const nome = perfil.nome || conta.nome || usuario.displayName || usuario.email || "Operador";
+
+  $("topo-nome").textContent = primeiroNome(nome);
+  $("topo-avatar").textContent = inicialDe(nome);
+  $("perfil-avatar").textContent = inicialDe(nome);
+  $("perfil-nome").textContent = nome;
+  $("perfil-email").textContent = usuario.email || "—";
+
+  $("perfil-tipo").textContent = conta.tipo
+    ? (ROTULOS_TIPO[conta.tipo] || conta.tipo)
+    : "Conta FAES";
+
+  const equipe = perfil.equipe || conta.equipe || "";
+  const tagEquipe = $("perfil-equipe");
+  if (equipe) {
+    tagEquipe.textContent = equipe;
+    tagEquipe.hidden = false;
+  } else {
+    tagEquipe.hidden = true;
+  }
+
+  $("campo-nome").value = nome;
+  $("campo-equipe").value = equipe;
   $("campo-cidade").value = perfil.cidade || "";
   $("campo-idade").value = perfil.idade || "";
-  $("campo-equipamentos").value = perfil.equipamentos || "";
-  $("equip-marca").value = equipamento.marca || "";
-  $("equip-modelo").value = equipamento.modelo || "";
-  $("equip-classe").value = equipamento.classe || "";
 
-  const inicial = ($("campo-nome").value || usuario.email || "?").trim().charAt(0).toUpperCase();
-  $("topo-avatar").textContent = inicial;
+  $("link-admin").hidden = usuario.email !== EMAIL_ADMIN;
 }
 
-/* ---------- Salvar perfil ---------- */
+/* ---------- Edição dos dados ---------- */
 
-$("form-conta").addEventListener("submit", async (evento) => {
+$("botao-editar-dados").addEventListener("click", () => {
+  const bloco = $("bloco-dados");
+  const abrir = bloco.classList.contains("oculto");
+  bloco.classList.toggle("oculto", !abrir);
+  $("botao-editar-dados").textContent = abrir ? "Fechar" : "Editar meus dados";
+
+  if (abrir) {
+    bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+$("form-dados").addEventListener("submit", async evento => {
   evento.preventDefault();
-  limparMensagem("mensagem-conta");
+  limparMensagem("mensagem-dados");
 
   const usuario = auth.currentUser;
   if (!usuario) {
-    mostrarMensagem("mensagem-conta", "Entre na sua conta para salvar.", "erro");
+    mostrarMensagem("mensagem-dados", "Entre na sua conta para salvar.", "erro");
     return;
   }
 
@@ -75,16 +131,9 @@ $("form-conta").addEventListener("submit", async (evento) => {
   const equipe = $("campo-equipe").value.trim();
   const cidade = $("campo-cidade").value.trim();
   const idadeTexto = $("campo-idade").value.trim();
-  const equipamentos = $("campo-equipamentos").value.trim();
-
-  const equipamento = {
-    marca: $("equip-marca").value.trim(),
-    modelo: $("equip-modelo").value.trim(),
-    classe: $("equip-classe").value
-  };
 
   if (!nome) {
-    mostrarMensagem("mensagem-conta", "Digite seu nome.", "erro");
+    mostrarMensagem("mensagem-dados", "Digite seu nome.", "erro");
     return;
   }
 
@@ -92,25 +141,12 @@ $("form-conta").addEventListener("submit", async (evento) => {
   if (idadeTexto) {
     idade = Number(idadeTexto);
     if (!Number.isInteger(idade) || idade < IDADE_MINIMA || idade > IDADE_MAXIMA) {
-      mostrarMensagem(
-        "mensagem-conta",
-        `A idade precisa estar entre ${IDADE_MINIMA} e ${IDADE_MAXIMA} anos.`,
-        "erro"
-      );
+      mostrarMensagem("mensagem-dados", `A idade precisa estar entre ${IDADE_MINIMA} e ${IDADE_MAXIMA} anos.`, "erro");
       return;
     }
   }
 
-  if (equipamentos.length > LIMITE_EQUIPAMENTOS) {
-    mostrarMensagem(
-      "mensagem-conta",
-      `A descrição de equipamentos pode ter no máximo ${LIMITE_EQUIPAMENTOS} caracteres.`,
-      "erro"
-    );
-    return;
-  }
-
-  const botao = $("form-conta").querySelector("button[type='submit']");
+  const botao = $("form-dados").querySelector("button[type='submit']");
   botao.disabled = true;
 
   try {
@@ -122,18 +158,21 @@ $("form-conta").addEventListener("submit", async (evento) => {
         equipe,
         cidade,
         idade,
-        equipamentos,
-        equipamento,
         atualizadoEm: serverTimestamp()
       },
       { merge: true }
     );
 
-    mostrarMensagem("mensagem-conta", "Perfil salvo com sucesso!", "sucesso");
+    $("perfil-nome").textContent = nome;
+    $("topo-nome").textContent = primeiroNome(nome);
+    $("perfil-avatar").textContent = inicialDe(nome);
+    $("topo-avatar").textContent = inicialDe(nome);
+
+    mostrarMensagem("mensagem-dados", "Dados salvos com sucesso!", "sucesso");
   } catch (erro) {
     console.error(erro);
     mostrarMensagem(
-      "mensagem-conta",
+      "mensagem-dados",
       erro.code === "permission-denied"
         ? "Sem permissão para salvar. Confira se você está logado."
         : "Não foi possível salvar. Tente novamente.",
@@ -144,23 +183,112 @@ $("form-conta").addEventListener("submit", async (evento) => {
   }
 });
 
-/* ---------- Envio de nota fiscal (desativado por enquanto) ---------- */
+/* ---------- Equipamentos ---------- */
 
-$("form-nota").addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  // Sem ação: o envio será ativado quando o armazenamento privado estiver disponível.
-});
+function criarCardEquipamento(equipamento) {
+  const item = document.createElement("a");
+  item.className = "equip-card";
+  item.href = "equipamento.html?id=" + encodeURIComponent(equipamento.id);
+
+  const topo = document.createElement("div");
+  topo.className = "equip-topo";
+
+  const nome = document.createElement("h3");
+  nome.className = "equip-nome";
+  nome.textContent = [equipamento.marca, equipamento.modelo].filter(Boolean).join(" ") || "Equipamento";
+  topo.appendChild(nome);
+
+  if (equipamento.classe) {
+    const classe = document.createElement("span");
+    classe.className = "etiqueta-classe";
+    classe.textContent = CLASSES[equipamento.classe] || equipamento.classe;
+    topo.appendChild(classe);
+  }
+
+  item.appendChild(topo);
+
+  if (equipamento.serie) {
+    const serie = document.createElement("p");
+    serie.className = "equip-linha";
+    serie.textContent = "Série: " + equipamento.serie;
+    item.appendChild(serie);
+  }
+
+  const nota = document.createElement("p");
+  nota.className = "equip-status";
+  if (equipamento.nota && equipamento.nota.nome) {
+    nota.textContent = "Nota fiscal salva";
+    nota.classList.add("equip-status--ok");
+  } else {
+    nota.textContent = "Sem nota fiscal";
+    nota.classList.add("equip-status--pendente");
+  }
+  item.appendChild(nota);
+
+  const seta = document.createElement("span");
+  seta.className = "equip-seta";
+  seta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+  item.appendChild(seta);
+
+  return item;
+}
+
+async function carregarEquipamentos(usuario) {
+  const lista = $("lista-equipamentos");
+
+  try {
+    const snap = await getDocs(collection(db, "usuarios", usuario.uid, "equipamentos"));
+
+    const equipamentos = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => {
+        const ta = a.criadoEm && a.criadoEm.toMillis ? a.criadoEm.toMillis() : 0;
+        const tb = b.criadoEm && b.criadoEm.toMillis ? b.criadoEm.toMillis() : 0;
+        return tb - ta;
+      });
+
+    lista.innerHTML = "";
+
+    $("contador-equipamentos").textContent = equipamentos.length === 0
+      ? "Nenhum equipamento cadastrado"
+      : equipamentos.length === 1
+        ? "1 equipamento cadastrado"
+        : `${equipamentos.length} equipamentos cadastrados`;
+
+    if (equipamentos.length === 0) {
+      const vazio = document.createElement("div");
+      vazio.className = "vazio-card";
+      vazio.innerHTML = "<p>Cadastre seu primeiro equipamento para guardar a nota fiscal e consultar quando precisar.</p>";
+      lista.appendChild(vazio);
+      return;
+    }
+
+    equipamentos.forEach(eq => lista.appendChild(criarCardEquipamento(eq)));
+  } catch (erro) {
+    console.error(erro);
+    lista.innerHTML = "";
+    const vazio = document.createElement("div");
+    vazio.className = "vazio-card";
+    vazio.textContent = "Não foi possível carregar seus equipamentos.";
+    lista.appendChild(vazio);
+    $("contador-equipamentos").textContent = "";
+  }
+}
 
 /* ---------- Sair ---------- */
 
-$("botao-sair-conta").addEventListener("click", () => signOut(auth));
+$("botao-sair").addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.href = "app.html";
+});
 
-/* ---------- Controle de login ---------- */
+/* ---------- Início ---------- */
 
-onAuthStateChanged(auth, async (usuario) => {
+onAuthStateChanged(auth, async usuario => {
   if (!usuario) {
     $("area-visitante").classList.remove("oculto");
     $("area-logado").classList.add("oculto");
+    $("topo-nome").textContent = "Visitante";
     $("topo-avatar").textContent = "?";
     return;
   }
@@ -168,10 +296,6 @@ onAuthStateChanged(auth, async (usuario) => {
   $("area-visitante").classList.add("oculto");
   $("area-logado").classList.remove("oculto");
 
-  try {
-    await carregarPerfil(usuario);
-  } catch (erro) {
-    console.error(erro);
-    mostrarMensagem("mensagem-conta", "Não foi possível carregar seus dados.", "erro");
-  }
+  await carregarDados(usuario);
+  await carregarEquipamentos(usuario);
 });

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080B07">
+  <title>Equipamento | FAES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <a href="conta.html" class="topbar-voltar" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+        Minha conta
+      </a>
+      <span class="etiqueta-classe" id="topo-classe" hidden></span>
+    </header>
+
+    <main class="conteudo">
+
+      <div id="aviso-login" class="cartao cartao--centro oculto">
+        <p class="cartao-rotulo">Acesso restrito</p>
+        <p class="cartao-texto">Entre na sua conta para cadastrar equipamentos.</p>
+        <a href="login.html" class="btn btn-ouro btn-largo">Entrar ou cadastrar</a>
+      </div>
+
+      <div id="area-form" class="oculto">
+
+        <h1 class="titulo-pagina-app" id="titulo-pagina">Novo equipamento</h1>
+        <p class="texto-app" id="subtitulo-pagina">Cadastre seu equipamento e guarde a nota fiscal.</p>
+
+        <!-- DADOS DO EQUIPAMENTO -->
+        <section class="cartao">
+          <h2 class="titulo-secao">Dados do equipamento</h2>
+
+          <form id="form-equipamento" novalidate>
+
+            <div class="campo-app">
+              <label for="campo-marca">Marca <span class="obrigatorio">*</span></label>
+              <input id="campo-marca" type="text" maxlength="60" placeholder="Ex.: Rossi" required>
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-modelo">Modelo <span class="obrigatorio">*</span></label>
+              <input id="campo-modelo" type="text" maxlength="60" placeholder="Ex.: M4A1" required>
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-classe">Classe <span class="obrigatorio">*</span></label>
+              <select id="campo-classe" required>
+                <option value="">Selecione a classe</option>
+                <option value="sniper">Sniper</option>
+                <option value="assalto">Assalto</option>
+                <option value="dmr">DMR</option>
+                <option value="gbbr">GBBR</option>
+                <option value="gbb">GBB</option>
+                <option value="suporte">Suporte</option>
+                <option value="speed">Speed</option>
+              </select>
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-serie">Número de série <span class="opcional">(opcional)</span></label>
+              <input id="campo-serie" type="text" maxlength="60" placeholder="Ex.: RS-2024-00871">
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-observacoes">Observações <span class="opcional">(opcional)</span></label>
+              <textarea id="campo-observacoes" rows="3" maxlength="500" placeholder="Ex.: modificações, cor, acessórios instalados"></textarea>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- NOTA FISCAL -->
+        <section class="cartao">
+          <h2 class="titulo-secao">Nota fiscal</h2>
+          <p class="cartao-texto">
+            Guarde a foto ou o PDF da nota. Só você tem acesso a este arquivo.
+          </p>
+
+          <div class="aviso-recurso">
+            <p class="aviso-recurso-titulo">Recurso em preparação</p>
+            <p class="aviso-recurso-texto">
+              O envio de arquivos será ativado em breve. Depois disso, você poderá abrir a nota
+              fiscal pelo celular sempre que precisar, mesmo sem o documento em papel.
+            </p>
+          </div>
+
+          <div class="nota-botao">
+            <label for="nota-arquivo" class="btn btn-vidro btn-largo desativado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              Enviar nota fiscal
+            </label>
+            <input id="nota-arquivo" type="file" accept="application/pdf,image/*" disabled hidden>
+          </div>
+
+          <div id="nota-salva" class="nota-salva oculto">
+            <div class="nota-salva-info">
+              <p class="nota-salva-nome" id="nota-nome">—</p>
+              <p class="nota-salva-data" id="nota-data">—</p>
+            </div>
+            <div class="nota-salva-acoes">
+              <a id="nota-abrir" class="btn btn-vidro" href="#" target="_blank" rel="noopener">Abrir</a>
+              <a id="nota-baixar" class="btn btn-vidro" href="#" download>Baixar</a>
+            </div>
+          </div>
+
+          <p id="mensagem-nota" class="mensagem-app oculto" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- AÇÕES -->
+        <div class="acoes-finais">
+          <button type="button" id="botao-salvar" class="btn btn-ouro btn-largo">Salvar equipamento</button>
+          <button type="button" id="botao-excluir" class="btn btn-sair oculto">Excluir equipamento</button>
+        </div>
+
+        <p id="mensagem" class="mensagem-app oculto" role="status" aria-live="polite"></p>
+
+      </div>
+
+    </main>
+
+  </div>
+  <script type="module" src="js/equipamento.js"></script>
+</body>
+</html>

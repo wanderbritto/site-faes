@@ -938,3 +938,325 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
 .oculto {
   display: none !important;
 }
+/* ============================================================
+   CONTA E EQUIPAMENTOS
+   ============================================================ */
+
+/* --- Cartão de perfil no topo --- */
+
+.perfil-hero {
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #1C2517 0%, #12180F 100%);
+  border: 1px solid rgba(244, 224, 113, 0.18);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.perfil-hero-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.perfil-hero-avatar {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(244, 224, 113, 0.12);
+  border: 1px solid rgba(244, 224, 113, 0.35);
+  color: var(--ouro);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.7rem;
+}
+
+.perfil-hero-texto {
+  min-width: 0;
+}
+
+.perfil-hero-nome {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 2px;
+}
+
+.perfil-hero-email {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tag-perfil {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- Cabeçalho de seção --- */
+
+.secao-cabeca {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.secao-cabeca .bloco-titulo {
+  margin-bottom: 2px;
+}
+
+.secao-sub {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.titulo-secao {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+/* --- Botão adicionar equipamento --- */
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px dashed rgba(244, 224, 113, 0.5);
+  background: rgba(244, 224, 113, 0.07);
+  color: var(--ouro);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-add:active {
+  transform: scale(0.98);
+  background: rgba(244, 224, 113, 0.14);
+}
+
+.btn-add svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- Lista de equipamentos --- */
+
+.lista-equipamentos {
+  display: grid;
+  gap: 10px;
+}
+
+.equip-card {
+  position: relative;
+  display: block;
+  padding: 16px 44px 16px 16px;
+  border-radius: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.equip-card:active {
+  transform: scale(0.99);
+  background: var(--superficie-2);
+}
+
+.equip-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.equip-nome {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.etiqueta-classe {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 224, 113, 0.14);
+  border: 1px solid rgba(244, 224, 113, 0.4);
+  color: var(--ouro);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.equip-linha {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  margin: 0 0 2px;
+}
+
+.equip-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+
+.equip-status--ok {
+  color: #9BE59B;
+}
+
+.equip-status--pendente {
+  color: #E0B400;
+}
+
+.equip-seta {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+}
+
+.equip-seta svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.vazio-card {
+  padding: 22px 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.vazio-card p {
+  margin: 0;
+}
+
+/* --- Página de equipamento --- */
+
+.topbar-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.topbar-voltar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.obrigatorio {
+  color: var(--ouro);
+}
+
+.opcional {
+  color: var(--texto-suave);
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.acoes-finais {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* --- Nota fiscal --- */
+
+.nota-botao {
+  margin-bottom: 12px;
+}
+
+.btn-largo.desativado {
+  opacity: 0.55;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-largo.desativado svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nota-salva {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--superficie-2);
+  border: 1px solid rgba(76, 175, 80, 0.35);
+}
+
+.nota-salva-info {
+  margin-bottom: 10px;
+}
+
+.nota-salva-nome {
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.nota-salva-data {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  margin: 0;
+}
+
+.nota-salva-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nota-salva-acoes .btn {
+  min-height: 42px;
+  font-size: 0.82rem;
+}
+
+.oculto {
+  display: none !important;
+}
