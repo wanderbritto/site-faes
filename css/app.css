@@ -740,3 +740,37 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
   font-size: 0.88rem;
   border-radius: 12px;
 }
+/* ============================================================
+   BANNER: mais baixo, logo maior e botão centralizado
+   ============================================================ */
+
+/* Área verde mais compacta */
+.hero-banner {
+  padding: 12px 14px;
+}
+
+/* Imagem do banner mais baixa (corta o excesso em cima e embaixo) */
+.hero-banner > img {
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Logo maior dentro do banner */
+.hero-banner .hero-marca,
+.hero-banner img.logo-img {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+}
+
+/* Botão centralizado */
+.hero-banner .hero-acoes {
+  justify-content: center;
+  padding: 8px 0 2px;
+}
+
+.hero-banner .btn-ouro {
+  min-width: 168px;
+  min-height: 44px;
+}
