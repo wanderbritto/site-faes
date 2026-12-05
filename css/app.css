@@ -1260,3 +1260,306 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
 .oculto {
   display: none !important;
 }
+/* ============================================================
+   PÁGINA DE FILIAÇÃO
+   ============================================================ */
+
+.fil-hero {
+  padding: 4px 0 18px;
+}
+
+.fil-titulo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 2.1rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 6px 0 8px;
+}
+
+.fil-texto {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.fil-dica {
+  color: var(--texto-suave);
+  font-size: 0.83rem;
+  margin: -4px 0 12px;
+}
+
+/* ---------- Barra de etapas ---------- */
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.step-num {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.step-txt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step.ativo {
+  color: var(--ouro);
+  border-color: rgba(244, 224, 113, 0.5);
+  background: rgba(244, 224, 113, 0.1);
+}
+
+.step.ativo .step-num {
+  background: var(--ouro);
+  color: #14140C;
+}
+
+.step.concluido {
+  color: #9BE59B;
+  border-color: rgba(76, 175, 80, 0.4);
+}
+
+.step.concluido .step-num {
+  background: rgba(76, 175, 80, 0.25);
+  color: #9BE59B;
+}
+
+/* ---------- Etapas ---------- */
+
+.etapa {
+  margin-bottom: 8px;
+}
+
+.titulo-secao-espaco {
+  margin-top: 22px;
+}
+
+/* ---------- Cartões de tipo ---------- */
+
+.tipo-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.tipo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.tipo-card:active {
+  transform: scale(0.98);
+}
+
+.tipo-card.selecionado {
+  border-color: rgba(244, 224, 113, 0.65);
+  background: rgba(244, 224, 113, 0.09);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tipo-icone {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--texto-suave);
+}
+
+.tipo-card.selecionado .tipo-icone {
+  background: rgba(244, 224, 113, 0.18);
+  color: var(--ouro);
+}
+
+.tipo-icone svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tipo-titulo {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.tipo-sub {
+  color: var(--texto-suave);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+/* ---------- Chips de modalidade ---------- */
+
+.chips--fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chips--fil .chip {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.chips--fil .chip.ativo {
+  border-color: var(--ouro);
+  background: rgba(244, 224, 113, 0.14);
+  color: var(--ouro);
+}
+
+/* ---------- Resumo ---------- */
+
+.resumo {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  margin-bottom: 16px;
+}
+
+.resumo-linha {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.resumo-linha strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* ---------- Aceite ---------- */
+
+.aceite {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(244, 224, 113, 0.06);
+  border: 1px solid rgba(244, 224, 113, 0.28);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.aceite input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--ouro);
+  margin-top: 1px;
+}
+
+/* ---------- Navegação ---------- */
+
+.etapa-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.etapa-nav .btn {
+  min-height: 52px;
+  border-radius: 14px;
+}
+
+/* ---------- Tela de sucesso ---------- */
+
+.sucesso-icone {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.16);
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  color: #9BE59B;
+}
+
+.sucesso-icone svg {
+  width: 30px;
+  height: 30px;
+}
+
+.sucesso-titulo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+#tela-sucesso .cartao-texto {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* ---------- Telas muito estreitas ---------- */
+
+@media (max-width: 360px) {
+  .tipo-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .step-txt {
+    display: none;
+  }
+}

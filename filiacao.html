@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080B07">
+  <meta name="description" content="Filiação de equipes e atletas à Federação de Airsoft do Espírito Santo (FAES).">
+  <title>Filiação | FAES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <a href="app.html" class="topbar-voltar" aria-label="Voltar ao início">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+        Voltar
+      </a>
+      <span class="etiqueta-classe" id="topo-status" hidden>Pedido enviado</span>
+    </header>
+
+    <main class="conteudo">
+
+      <!-- CABEÇALHO DA PÁGINA -->
+      <section class="fil-hero">
+        <p class="selo">Filiação</p>
+        <h1 class="fil-titulo">Faça parte da FAES</h1>
+        <p class="fil-texto">
+          Filie sua equipe ou registre-se como atleta individual.
+          O pedido é analisado pela diretoria e você acompanha tudo pelo app.
+        </p>
+      </section>
+
+      <!-- PASSO 1 · BARRA DE ETAPAS -->
+      <ol class="stepper" id="stepper" aria-label="Etapas da filiação">
+        <li class="step ativo" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-txt">Dados</span>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-txt" id="step2-txt">Equipe</span>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-txt">Envio</span>
+        </li>
+      </ol>
+
+      <!-- AVISO DE LOGIN -->
+      <div id="aviso-login" class="cartao cartao--centro oculto">
+        <p class="cartao-rotulo">Você não está logado</p>
+        <p class="cartao-texto">Preencha o formulário normalmente. Para enviar o pedido, entre na sua conta.</p>
+        <a href="login.html" class="btn btn-vidro btn-largo">Entrar ou cadastrar</a>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <form id="form-filiacao" novalidate>
+
+        <!-- ================= ETAPA 1 ================= -->
+        <section class="etapa" data-etapa="1">
+
+          <h2 class="titulo-secao">Tipo de filiação</h2>
+
+          <div class="tipo-grade" id="tipo-grade">
+            <button type="button" class="tipo-card selecionado" data-tipo="equipe">
+              <span class="tipo-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.3 3.2-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.6 0 4.6 1.4 5.2 4"/></svg>
+              </span>
+              <span class="tipo-titulo">Equipe</span>
+              <span class="tipo-sub">Filiar um time completo</span>
+            </button>
+
+            <button type="button" class="tipo-card" data-tipo="atleta">
+              <span class="tipo-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
+              </span>
+              <span class="tipo-titulo">Atleta</span>
+              <span class="tipo-sub">Filiação individual</span>
+            </button>
+          </div>
+
+          <h2 class="titulo-secao titulo-secao-espaco" id="dados-titulo">Dados do responsável</h2>
+
+          <div class="campo-app">
+            <label for="campo-nome">Nome completo <span class="obrigatorio">*</span></label>
+            <input id="campo-nome" type="text" maxlength="80" autocomplete="name" placeholder="Seu nome">
+          </div>
+
+          <div class="campo-app">
+            <label for="campo-cidade">Cidade <span class="obrigatorio">*</span></label>
+            <input id="campo-cidade" type="text" maxlength="60" placeholder="Ex.: Vila Velha">
+          </div>
+
+          <div class="campo-app">
+            <label for="campo-telefone">WhatsApp <span class="obrigatorio">*</span></label>
+            <input id="campo-telefone" type="tel" inputmode="tel" maxlength="20" placeholder="(27) 99999-9999">
+          </div>
+
+          <div class="campo-app">
+            <label for="campo-email">E-mail <span class="obrigatorio">*</span></label>
+            <input id="campo-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com">
+          </div>
+
+        </section>
+
+        <!-- ================= ETAPA 2 ================= -->
+        <section class="etapa oculto" data-etapa="2">
+
+          <!-- EQUIPE -->
+          <div id="bloco-equipe">
+            <h2 class="titulo-secao">Dados da equipe</h2>
+
+            <div class="campo-app">
+              <label for="campo-equipe-nome">Nome da equipe <span class="obrigatorio">*</span></label>
+              <input id="campo-equipe-nome" type="text" maxlength="80" placeholder="Ex.: Tropa Alfa">
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-equipe-membros">Quantidade de membros <span class="obrigatorio">*</span></label>
+              <input id="campo-equipe-membros" type="number" min="2" max="99" inputmode="numeric" placeholder="Ex.: 12">
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-equipe-cidade">Cidade da equipe <span class="obrigatorio">*</span></label>
+              <input id="campo-equipe-cidade" type="text" maxlength="60" placeholder="Ex.: Serra">
+            </div>
+          </div>
+
+          <!-- ATLETA -->
+          <div id="bloco-atleta" class="oculto">
+            <h2 class="titulo-secao">Dados do atleta</h2>
+
+            <div class="campo-app">
+              <label for="campo-equipe-atual">Equipe atual <span class="opcional">(se houver)</span></label>
+              <input id="campo-equipe-atual" type="text" maxlength="80" placeholder="Nome da equipe">
+            </div>
+
+            <div class="campo-app">
+              <label for="campo-experiencia">Tempo de prática <span class="opcional">(se houver)</span></label>
+              <input id="campo-experiencia" type="text" maxlength="40" placeholder="Ex.: 3 anos">
+            </div>
+          </div>
+
+          <h2 class="titulo-secao titulo-secao-espaco">Modalidades</h2>
+          <p class="fil-dica">Marque todas as modalidades em que a equipe ou o atleta atua.</p>
+
+          <div class="chips chips--fil" id="chips-modalidades" role="group" aria-label="Modalidades">
+            <button type="button" class="chip" data-modalidade="milsim">MilSim</button>
+            <button type="button" class="chip" data-modalidade="speedsoft">Speedsoft</button>
+            <button type="button" class="chip" data-modalidade="cqb">CQB</button>
+            <button type="button" class="chip" data-modalidade="4fun">4Fun</button>
+          </div>
+
+          <div class="campo-app">
+            <label for="campo-observacoes">Observações <span class="opcional">(opcional)</span></label>
+            <textarea id="campo-observacoes" rows="3" maxlength="500" placeholder="Algo que a diretoria deva saber sobre a filiação"></textarea>
+          </div>
+
+        </section>
+
+        <!-- ================= ETAPA 3 ================= -->
+        <section class="etapa oculto" data-etapa="3">
+
+          <h2 class="titulo-secao">Documentos</h2>
+
+          <div class="aviso-recurso">
+            <p class="aviso-recurso-titulo">Envio de arquivos em preparação</p>
+            <p class="aviso-recurso-texto">
+              O envio de documentos pelo app será ativado em breve.
+              Por enquanto, a diretoria solicita os documentos por e-mail ou WhatsApp depois de receber este pedido.
+            </p>
+          </div>
+
+          <h2 class="titulo-secao titulo-secao-espaco">Revisão</h2>
+          <div class="resumo" id="resumo"></div>
+
+          <label class="aceite">
+            <input type="checkbox" id="campo-aceite">
+            <span>Confirmo que as informações estão corretas e autorizo o contato da FAES pelos dados informados.</span>
+          </label>
+
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="etapa-nav">
+          <button type="button" class="btn btn-vidro" id="botao-voltar-etapa" hidden>Voltar</button>
+          <button type="button" class="btn btn-ouro" id="botao-avancar">Continuar</button>
+          <button type="button" class="btn btn-ouro" id="botao-enviar" hidden>Enviar pedido</button>
+        </div>
+
+        <p id="mensagem" class="mensagem-app oculto" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <!-- SUCESSO -->
+      <section id="tela-sucesso" class="cartao cartao--centro oculto">
+        <span class="sucesso-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+        </span>
+        <h2 class="sucesso-titulo">Pedido enviado</h2>
+        <p class="cartao-texto">
+          Sua solicitação de filiação foi registrada. A diretoria da FAES vai analisar e entrar em contato
+          pelos dados informados.
+        </p>
+        <a href="app.html" class="btn btn-ouro btn-largo">Voltar ao início</a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/filiacao.js"></script>
+</body>
+</html>
