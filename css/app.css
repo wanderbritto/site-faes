@@ -1563,3 +1563,39 @@ svg { width: 20px; height: 20px; flex-shrink: 0; }
     display: none;
   }
 }
+/* ============================================================
+   CORREÇÕES DA PÁGINA DE FILIAÇÃO
+   ============================================================ */
+
+/* O atributo hidden precisa vencer os display das classes */
+[hidden] {
+  display: none !important;
+}
+
+/* Remove a numeração automática da lista de etapas */
+.stepper,
+.step {
+  list-style: none;
+}
+
+.step::marker {
+  content: "";
+}
+
+/* Espaço extra no fim, para o último campo não ficar colado na barra do navegador */
+.conteudo {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+/* Botões da etapa com respiro e sem apertar em telas pequenas */
+.etapa-nav {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+@media (max-width: 360px) {
+  .etapa-nav {
+    grid-auto-flow: row;
+  }
+}

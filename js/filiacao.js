@@ -291,6 +291,7 @@ $("botao-enviar").addEventListener("click", async () => {
 
     $("form-filiacao").classList.add("oculto");
     $("stepper").classList.add("oculto");
+    document.querySelector(".fil-hero").classList.add("oculto");
     $("tela-sucesso").classList.remove("oculto");
     $("topo-status").hidden = false;
 
